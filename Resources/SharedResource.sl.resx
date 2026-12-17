@@ -145,6 +145,12 @@
   <data name="PageOf" xml:space="preserve">
     <value>Stran {0} od {1}</value>
   </data>
+  <data name="GoToPage" xml:space="preserve">
+    <value>Pojdi na stran</value>
+  </data>
+  <data name="Go" xml:space="preserve">
+    <value>Pojdi</value>
+  </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Izberi vse</value>
   </data>
@@ -739,9 +745,6 @@
   <data name="DangerZoneInfo" xml:space="preserve">
     <value>Naslednja dejanja so nepovratna in trajno izbrišejo podatke.</value>
   </data>
-  <data name="DeleteAccountAllEmailsButton" xml:space="preserve">
-    <value>Izbriši račun in vso pošto ({0})</value>
-  </data>
   <data name="DeleteAccountWithEmailsConfirm" xml:space="preserve">
     <value>Res želite izbrisati ta račun in VSO ({0}) arhivirano e-pošto? Dejanja ni mogoče razveljaviti!</value>
   </data>
@@ -1239,9 +1242,6 @@
   </data>
   <data name="ChangePassword" xml:space="preserve">
     <value>Zamenjaj geslo</value>
-  </data>
-  <data name="Sign Out" xml:space="preserve">
-    <value>Odjava</value>
   </data>
   <data name="PasswordHint" xml:space="preserve">
     <value>Geslo mora imeti vsaj 6 znakov.</value>
@@ -2065,6 +2065,9 @@
   <data name="MaxSelectionsReached" xml:space="preserve">
     <value>Doseženo največje število izbir ({0})</value>
   </data>
+  <data name="SelectAllMatching" xml:space="preserve">
+    <value>Izberi vse zadetke ({0})</value>
+  </data>
   <data name="SelectAllOnPage" xml:space="preserve">
     <value>Izberi vse na strani</value>
   </data>
@@ -2365,6 +2368,12 @@
   <data name="OidcClaimLengthExceeded" xml:space="preserve">
     <value>Vrednosti zahtevka prečkajo maksimalno dovoljeno dolžino</value>
   </data>
+  <data name="OidcMissingClaim" xml:space="preserve">
+    <value>Ponudnik identitete ni vrnil zahtevane trditve ({0}). Obrnite se na skrbnika.</value>
+  </data>
+  <data name="OidcLoginFailed" xml:space="preserve">
+    <value>Prijava z enotno prijavo ni uspela. Poskusite znova ali se obrnite na skrbnika.</value>
+  </data>
   <data name="OidcInvalidEmailFormat" xml:space="preserve">
     <value>Neveljaven format e-pošte, prejet od ponudnika identitete</value>
   </data>
@@ -2652,6 +2661,15 @@
   </data>
   <data name="GotIt" xml:space="preserve">
     <value>Razumem!</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Na voljo je posodobitev</value>
+  </data>
+  <data name="UpdateAvailableBody" xml:space="preserve">
+    <value>Različica {0} je na voljo na GitHubu.</value>
+  </data>
+  <data name="ViewRelease" xml:space="preserve">
+    <value>Poglej izdajo</value>
   </data>
 
   <!-- MSA (personal Microsoft account) OAuth2 device code flow -->
@@ -3538,5 +3556,341 @@
   </data>
   <data name="CurrentPeriod" xml:space="preserve">
     <value>Zdaj</value>
+  </data>
+  <data name="MailcowInstances" xml:space="preserve"><value>Primerki Mailcow</value></data>
+  <data name="MailcowIntroduction" xml:space="preserve"><value>Arhivirajte izbrane nabiralnike Mailcow brez osebnih gesel.</value></data>
+  <data name="MailcowConnect" xml:space="preserve"><value>Poveži Mailcow</value></data>
+  <data name="MailcowManage" xml:space="preserve"><value>Upravljaj nabiralnike</value></data>
+  <data name="MailcowConnectHelp" xml:space="preserve"><value>Uporabite ključ API z dovoljenji za seznam nabiralnikov in upravljanje gesel aplikacij. Šifriranje poverilnic mora biti omogočeno. IMAP uporablja preverjen TLS.</value></data>
+  <data name="MailcowUrl" xml:space="preserve"><value>URL Mailcow</value></data>
+  <data name="MailcowApiKey" xml:space="preserve"><value>Ključ API</value></data>
+  <data name="MailcowImapHost" xml:space="preserve"><value>Gostitelj IMAP</value></data>
+  <data name="MailcowImapPort" xml:space="preserve"><value>Vrata TLS IMAP</value></data>
+  <data name="MailcowSelectionHelp" xml:space="preserve"><value>Izberite nabiralnike za ustvarjanje namenskih gesel aplikacij IMAP. Nabiralnike v čakanju lahko poskusite znova. Preklic dostopa ustavi sinhronizacijo in ohrani arhiv.</value></data>
+  <data name="MailcowActivate" xml:space="preserve"><value>Arhiviraj izbrane nabiralnike / poskusi znova</value></data>
+  <data name="MailcowActive" xml:space="preserve"><value>Arhiviranje omogočeno</value></data>
+  <data name="MailcowRevoked" xml:space="preserve"><value>Dostop preklican</value></data>
+  <data name="MailcowPending" xml:space="preserve"><value>V čakanju — poskusi znova ali prekliči</value></data>
+  <data name="MailcowDisabled" xml:space="preserve"><value>Onemogočeno v Mailcow</value></data>
+  <data name="MailcowExisting" xml:space="preserve"><value>Arhivski račun že obstaja</value></data>
+  <data name="MailcowAvailable" xml:space="preserve"><value>Na voljo</value></data>
+  <data name="MailcowRevoke" xml:space="preserve"><value>Prekliči geslo aplikacije</value></data>
+  <data name="MailcowRemainingAccess" xml:space="preserve"><value>Preostala gesla aplikacij</value></data>
+  <data name="MailcowImapHostInvalid" xml:space="preserve"><value>Vnesite ime gostitelja IMAP brez sheme in vrat.</value></data>
+  <data name="MailcowInstanceAlreadyConnected" xml:space="preserve"><value>Ta primerek Mailcow je že povezan.</value></data>
+  <data name="MailcowInstanceSaveFailed" xml:space="preserve"><value>Primerka ni bilo mogoče shraniti. Preverite, ali je že povezan.</value></data>
+  <data name="MailcowSelectMailboxCount" xml:space="preserve"><value>Izberite med 1 in {0} nabiralniki.</value></data>
+  <data name="MailcowConcurrentChange" xml:space="preserve"><value>Sočasna sprememba je preprečila vzpostavitev. Znova naložite seznam nabiralnikov in poskusite znova.</value></data>
+  <data name="MailcowImportResult" xml:space="preserve"><value>{0} nabiralnikov pripravljenih; {1} ni bilo mogoče aktivirati. Dostop v čakanju lahko poskusite znova ali prekličete.</value></data>
+  <data name="MailcowRevokedSuccess" xml:space="preserve"><value>Geslo aplikacije preklicano. Arhiv je ohranjen, sinhronizacija je onemogočena.</value></data>
+  <data name="MailcowEncryptionRequired" xml:space="preserve"><value>Omogočite šifriranje poverilnic s Security__CredentialEncryptionKey, preden povežete Mailcow.</value></data>
+  <data name="MailcowImapVerificationFailed" xml:space="preserve"><value>Gesla aplikacije ni bilo mogoče preveriti prek IMAP s TLS. Preverite gostitelja IMAP, potrdilo in stanje nabiralnika, nato poskusite znova.</value></data>
+  <data name="MailcowMailboxUnavailable" xml:space="preserve"><value>Ta nabiralnik v Mailcow ni na voljo ali je onemogočen.</value></data>
+  <data name="MailcowRevokePreviousPassword" xml:space="preserve"><value>Prekličite prejšnje geslo aplikacije, preden znova dodate ta izbrisani arhivski račun.</value></data>
+  <data name="MailcowImapAccountExists" xml:space="preserve"><value>Za ta nabiralnik že obstaja arhivski račun IMAP.</value></data>
+  <data name="MailcowPasswordUndecryptable" xml:space="preserve"><value>Shranjenega gesla aplikacije ni mogoče dešifrirati. Obnovite šifrirni ključ ali prekličite ta dostop.</value></data>
+  <data name="MailcowAppPasswordIdMissing" xml:space="preserve"><value>Mailcow ni vrnil ID-ja gesla aplikacije. Poskusite znova, da uskladite ta dostop.</value></data>
+  <data name="MailcowHttpsOriginRequired" xml:space="preserve"><value>Uporabite izvor HTTPS svojega primerka Mailcow, na primer https://mail.example.com.</value></data>
+  <data name="MailcowApiKeyUnavailable" xml:space="preserve"><value>Ključ API ni na voljo. Preverite konfigurirani šifrirni ključ poverilnic.</value></data>
+  <data name="MailcowApiRequestFailed" xml:space="preserve"><value>Zahteva API Mailcow ni uspela (HTTP {0}). Preverite dovoljenja API in dovoljene izvorne IP-naslove.</value></data>
+  <data name="MailcowApiRejected" xml:space="preserve"><value>Mailcow je zavrnil zahtevo API. Preverite konfiguracijo primerka in dovoljenja API.</value></data>
+  <data name="MailcowApiNotConfirmed" xml:space="preserve"><value>Mailcow ni potrdil spremembe.</value></data>
+  <data name="MailcowApiUnreachable" xml:space="preserve"><value>Mailcow ni dosegljiv ali je vrnil neveljaven odgovor. Poskusite znova, da uskladite oddaljeno stanje.</value></data>
+  <data name="MailcowNoInstances" xml:space="preserve"><value>Nobena instanca Mailcow še ni povezana.</value></data>
+  <data name="MailcowEditInstance" xml:space="preserve"><value>Uredi instanco Mailcow</value></data>
+  <data name="MailcowEditHelp" xml:space="preserve"><value>Sprememba URL-ja ali ključa API pred shranjevanjem preveri povezavo z Mailcow.</value></data>
+  <data name="MailcowApiKeyUnchanged" xml:space="preserve"><value>Pustite prazno, da obdržite trenutni ključ</value></data>
+  <data name="MailcowApiKeyKeepHelp" xml:space="preserve"><value>Shranjeni ključ API ni nikoli prikazan. Vnesite nov ključ le za zamenjavo.</value></data>
+  <data name="MailcowDeleteInstance" xml:space="preserve"><value>Izbriši instanco Mailcow</value></data>
+  <data name="MailcowDeleteHelp" xml:space="preserve"><value>Brisanje instance odstrani ključ API in povezave predalov. Arhivski računi in njihova arhivirana pošta se ohranijo.</value></data>
+  <data name="MailcowDeleteConfirm" xml:space="preserve"><value>Izbriši instanco</value></data>
+  <data name="MailcowDeleteBlockedHelp" xml:space="preserve"><value>V Mailcow še obstajajo aktivna gesla aplikacij. Najprej jih prekličite na strani predalov — z brisanjem instance bi odstranili ključ API, potreben za preklic.</value></data>
+  <data name="MailcowMailboxes" xml:space="preserve"><value>Predali</value></data>
+  <data name="MailcowInstanceUpdated" xml:space="preserve"><value>Instanca Mailcow posodobljena.</value></data>
+  <data name="MailcowInstanceDeleted" xml:space="preserve"><value>Instanca Mailcow izbrisana. Arhivski računi so bili ohranjeni.</value></data>
+  <data name="MailcowInstanceNotFound" xml:space="preserve"><value>Instanca Mailcow ne obstaja več.</value></data>
+  <data name="MailcowDeleteRequiresRevoke" xml:space="preserve"><value>Pred brisanjem te instance prekličite vsa upravljana gesla aplikacij.</value></data>
+  <data name="MailcowProviderLabel" xml:space="preserve"><value>Mailcow</value></data>
+  <data name="MailcowProviderHelp" xml:space="preserve"><value>Ustvarjajte in upravljajte račune prek povezanega primerka Mailcow.</value></data>
+  <data name="MailcowSelectInstance" xml:space="preserve"><value>Primerek Mailcow</value></data>
+  <data name="MailcowManageInstances" xml:space="preserve"><value>Upravljaj primerke Mailcow</value></data>
+  <data name="MailcowManageMailboxes" xml:space="preserve"><value>Upravljaj nabiralnike</value></data>
+  <data name="MailcowNoInstancesConnected" xml:space="preserve"><value>Noben primerek Mailcow še ni povezan.</value></data>
+  <data name="MailcowLinkAccountHelp" xml:space="preserve"><value>Povežite ta račun IMAP s primerkom Mailcow. Namensko geslo aplikacije bo zamenjalo trenutno geslo.</value></data>
+  <data name="MailcowLinkedToInstance" xml:space="preserve"><value>Upravlja primerek Mailcow {0}</value></data>
+  <data name="MailcowUnlinkHint" xml:space="preserve"><value>Izberite drugega ponudnika in shranite, da prekličete geslo aplikacije Mailcow.</value></data>
+  <data name="MailcowAccountNotFound" xml:space="preserve"><value>Arhivskega računa ni bilo mogoče najti.</value></data>
+  <data name="MailcowOnlyImapAccounts" xml:space="preserve"><value>S programom Mailcow je mogoče povezati samo račune IMAP.</value></data>
+  <data name="MailcowMailboxAlreadyLinked" xml:space="preserve"><value>Ta nabiralnik je že povezan z drugim arhivskim računom.</value></data>
+  <data name="MailcowAccountAlreadyLinked" xml:space="preserve"><value>Ta račun je že povezan z drugim primerkom Mailcow.</value></data>
+  <data name="MailcowNewImapPasswordRequired" xml:space="preserve"><value>Po zapustitvi Mailcow vnesite novo geslo IMAP.</value></data>
+  <data name="MailcowLinkSuccess" xml:space="preserve"><value>Račun je povezan s primerkom Mailcow {0}.</value></data>
+  <data name="MailcowDetachSuccess" xml:space="preserve"><value>Dostop do Mailcow je preklican. Vnesite nove poverilnice za izbranega ponudnika.</value></data>
+  <data name="DeleteAllMatches" xml:space="preserve">
+    <value>Izbriši vse zadetke</value>
+  </data>
+  <data name="DeleteAllMatchesTitle" xml:space="preserve">
+    <value>Izbriši vsa ustrezna e-poštna sporočila</value>
+  </data>
+  <data name="DeleteAllMatchesWarning" xml:space="preserve">
+    <value>To trajno izbriše {0} e-poštnih sporočil, ki ustrezajo trenutnemu filtru. Tega ni mogoče razveljaviti; vsak izbris se zabeleži.</value>
+  </data>
+  <data name="DeleteAllMatchesLockedInfo" xml:space="preserve">
+    <value>{0} ustreznih sporočil je zaklenjenih s pravilnikom o hrambi in bodo ohranjena.</value>
+  </data>
+  <data name="DeleteAllMatchesConfirmLabel" xml:space="preserve">
+    <value>Za potrditev vnesite število e-poštnih sporočil</value>
+  </data>
+  <data name="DeleteAllMatchesCountChanged" xml:space="preserve">
+    <value>Nabor rezultatov se je spremenil (potrjeno: {0}, trenutno: {1}). Preverite filter in znova potrdite.</value>
+  </data>
+  <data name="DeleteAllMatchesNoMatches" xml:space="preserve">
+    <value>Nobeno sporočilo, ki ga je mogoče izbrisati, ne ustreza temu filtru.</value>
+  </data>
+  <data name="DeleteAllMatchesNoMatchesLocked" xml:space="preserve">
+    <value>Nobeno sporočilo, ki ga je mogoče izbrisati, ne ustreza temu filtru; {0} ustreznih sporočil je zaklenjenih s pravilnikom o hrambi.</value>
+  </data>
+  <data name="DeleteAllMatchesFilterRequired" xml:space="preserve">
+    <value>Najprej zožite nabor rezultatov (iskalni niz, datum, mapa ali račun).</value>
+  </data>
+  <data name="DeleteAllMatchesCapExceeded" xml:space="preserve">
+    <value>{0} zadetkov presega nastavljeno največjo vrednost {1}. Zožite filter.</value>
+  </data>
+  <data name="DeleteAllMatchesQueued" xml:space="preserve">
+    <value>Opravilo brisanja se je začelo za {0} sporočil. ID opravila: {1}</value>
+  </data>
+  <data name="DeleteAllMatchesPreviewFailed" xml:space="preserve">
+    <value>Števila ustreznih sporočil ni bilo mogoče določiti. Poskusite znova.</value>
+  </data>
+  <data name="SkippedLockedEmails" xml:space="preserve">
+    <value>Preskočeno (zaklenjeno)</value>
+  </data>
+  <data name="FilterJob" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="PasswordLoginDisabledError" xml:space="preserve">
+    <value>Prijava z geslom je onemogočena. Prijavite se prek svojega ponudnika identitete.</value>
+  </data>
+  <data name="ConfirmCancelDeletion" xml:space="preserve">
+    <value>Preklicati brisanje?</value>
+  </data>
+  <data name="DeleteItemUserConfig" xml:space="preserve">
+    <value>Uporabniška konfiguracija in nastavitve</value>
+  </data>
+  <data name="ExportDownloadError" xml:space="preserve">
+    <value>Izvoza ni bilo mogoče prenesti. Poskusite znova.</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="ImportFromTenant" xml:space="preserve">
+    <value>Uvozi celotnega najemnika</value>
+  </data>
+  <data name="Of" xml:space="preserve">
+    <value>od</value>
+  </data>
+  <data name="SelectAccountFirst" xml:space="preserve">
+    <value>Najprej izberite račun</value>
+  </data>
+  <data name="SelectFolder" xml:space="preserve">
+    <value>Izberi mapo</value>
+  </data>
+  <data name="OriginalMissing" xml:space="preserve">
+    <value>Original manjka</value>
+  </data>
+  <data name="OriginalMissingHint" xml:space="preserve">
+    <value>Za to e-poštno sporočilo izvirnik ni shranjen. Arhiv lahko ponudi le rekonstrukcijo.</value>
+  </data>
+  <data name="InvoicePdf.Invoice" xml:space="preserve">
+    <value>Račun</value>
+  </data>
+  <data name="InvoicePdf.CreditNote" xml:space="preserve">
+    <value>Dobropis</value>
+  </data>
+  <data name="InvoicePdf.InvoiceNumber" xml:space="preserve">
+    <value>Številka računa</value>
+  </data>
+  <data name="InvoicePdf.InvoiceDate" xml:space="preserve">
+    <value>Datum računa</value>
+  </data>
+  <data name="InvoicePdf.DueShort" xml:space="preserve">
+    <value>Zapadlost</value>
+  </data>
+  <data name="InvoicePdf.Seller" xml:space="preserve">
+    <value>Prodajalec</value>
+  </data>
+  <data name="InvoicePdf.Buyer" xml:space="preserve">
+    <value>Kupec</value>
+  </data>
+  <data name="InvoicePdf.PayeeDifferent" xml:space="preserve">
+    <value>Prejemnik (drug)</value>
+  </data>
+  <data name="InvoicePdf.ShipTo" xml:space="preserve">
+    <value>Naslov dostave</value>
+  </data>
+  <data name="InvoicePdf.TaxRepresentative" xml:space="preserve">
+    <value>Davčni zastopnik</value>
+  </data>
+  <data name="InvoicePdf.Contact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="InvoicePdf.VatId" xml:space="preserve">
+    <value>ID za DDV</value>
+  </data>
+  <data name="InvoicePdf.TaxNumber" xml:space="preserve">
+    <value>Davčna številka</value>
+  </data>
+  <data name="InvoicePdf.Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="InvoicePdf.Details" xml:space="preserve">
+    <value>Podatki o računu</value>
+  </data>
+  <data name="InvoicePdf.BuyerReference" xml:space="preserve">
+    <value>Referenca kupca</value>
+  </data>
+  <data name="InvoicePdf.Currency" xml:space="preserve">
+    <value>Valuta</value>
+  </data>
+  <data name="InvoicePdf.DueDate" xml:space="preserve">
+    <value>Datum zapadlosti</value>
+  </data>
+  <data name="InvoicePdf.DeliveryDate" xml:space="preserve">
+    <value>Datum dobave</value>
+  </data>
+  <data name="InvoicePdf.BillingPeriod" xml:space="preserve">
+    <value>Obračunsko obdobje</value>
+  </data>
+  <data name="InvoicePdf.BuyerOrder" xml:space="preserve">
+    <value>Referenca naročila kupca</value>
+  </data>
+  <data name="InvoicePdf.SalesOrder" xml:space="preserve">
+    <value>Referenca naročila prodajalca</value>
+  </data>
+  <data name="InvoicePdf.Contract" xml:space="preserve">
+    <value>Referenca pogodbe</value>
+  </data>
+  <data name="InvoicePdf.Project" xml:space="preserve">
+    <value>Referenca projekta</value>
+  </data>
+  <data name="InvoicePdf.DespatchAdvice" xml:space="preserve">
+    <value>Dobavnica</value>
+  </data>
+  <data name="InvoicePdf.BuyerAccount" xml:space="preserve">
+    <value>Knjigovodska referenca kupca</value>
+  </data>
+  <data name="InvoicePdf.SellerVatId" xml:space="preserve">
+    <value>ID za DDV prodajalca</value>
+  </data>
+  <data name="InvoicePdf.BuyerVatId" xml:space="preserve">
+    <value>ID za DDV kupca</value>
+  </data>
+  <data name="InvoicePdf.Lines" xml:space="preserve">
+    <value>Postavke računa</value>
+  </data>
+  <data name="InvoicePdf.Description" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="InvoicePdf.Quantity" xml:space="preserve">
+    <value>Količina</value>
+  </data>
+  <data name="InvoicePdf.Unit" xml:space="preserve">
+    <value>Enota</value>
+  </data>
+  <data name="InvoicePdf.UnitPrice" xml:space="preserve">
+    <value>Cena na enoto</value>
+  </data>
+  <data name="InvoicePdf.TaxRate" xml:space="preserve">
+    <value>DDV</value>
+  </data>
+  <data name="InvoicePdf.Amount" xml:space="preserve">
+    <value>Znesek</value>
+  </data>
+  <data name="InvoicePdf.NoLines" xml:space="preserve">
+    <value>Postavke računa niso bile poslane.</value>
+  </data>
+  <data name="InvoicePdf.AllowancesCharges" xml:space="preserve">
+    <value>Popusti in pribitki</value>
+  </data>
+  <data name="InvoicePdf.Allowance" xml:space="preserve">
+    <value>Popust</value>
+  </data>
+  <data name="InvoicePdf.Charge" xml:space="preserve">
+    <value>Pribitek</value>
+  </data>
+  <data name="InvoicePdf.SumLines" xml:space="preserve">
+    <value>Vsota postavk (neto)</value>
+  </data>
+  <data name="InvoicePdf.Charges" xml:space="preserve">
+    <value>Pribitki</value>
+  </data>
+  <data name="InvoicePdf.Allowances" xml:space="preserve">
+    <value>Popusti</value>
+  </data>
+  <data name="InvoicePdf.TaxBasis" xml:space="preserve">
+    <value>Davčna osnova</value>
+  </data>
+  <data name="InvoicePdf.GrandTotal" xml:space="preserve">
+    <value>Skupaj račun (bruto)</value>
+  </data>
+  <data name="InvoicePdf.Prepaid" xml:space="preserve">
+    <value>Že plačano</value>
+  </data>
+  <data name="InvoicePdf.Rounding" xml:space="preserve">
+    <value>Zaokroževanje</value>
+  </data>
+  <data name="InvoicePdf.Payable" xml:space="preserve">
+    <value>Znesek za plačilo</value>
+  </data>
+  <data name="InvoicePdf.PaymentMeans" xml:space="preserve">
+    <value>Način plačila</value>
+  </data>
+  <data name="InvoicePdf.Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="InvoicePdf.Bic" xml:space="preserve">
+    <value>BIC</value>
+  </data>
+  <data name="InvoicePdf.AccountHolder" xml:space="preserve">
+    <value>Imetnik računa</value>
+  </data>
+  <data name="InvoicePdf.PaymentReference" xml:space="preserve">
+    <value>Referenca plačila</value>
+  </data>
+  <data name="InvoicePdf.MandateReference" xml:space="preserve">
+    <value>Referenca mandata</value>
+  </data>
+  <data name="InvoicePdf.PaymentTerms" xml:space="preserve">
+    <value>Plačilni pogoji</value>
+  </data>
+  <data name="InvoicePdf.PaymentInfo" xml:space="preserve">
+    <value>Podatki o plačilu</value>
+  </data>
+  <data name="InvoicePdf.Notes" xml:space="preserve">
+    <value>Opombe</value>
+  </data>
+  <data name="InvoicePdf.PageOf" xml:space="preserve">
+    <value>Stran {0} od {1}</value>
+  </data>
+  <data name="InvoicePdf.MoreLines" xml:space="preserve">
+    <value>Še {0} postavk je samo v XML.</value>
+  </data>
+  <data name="InvoicePdf.Disclaimer" xml:space="preserve">
+    <value>Interni pogled, ni pravno zavezujoč izvirnik. Zavezujoča je poslana datoteka XML.</value>
+  </data>
+  <data name="InvoicePdf.NotStated" xml:space="preserve">
+    <value>ni navedeno</value>
+  </data>
+  <data name="XRechnung" xml:space="preserve">
+    <value>XRechnung</value>
+  </data>
+  <data name="DownloadPdf" xml:space="preserve">
+    <value>Prenesi PDF</value>
+  </data>
+  <data name="DownloadOriginalXml" xml:space="preserve">
+    <value>Prenesi izvirni XML</value>
+  </data>
+  <data name="InvoicePreviewNotice" xml:space="preserve">
+    <value>Interni pogled PDF, ni pravno zavezujoč izvirnik. Zavezujoča je poslana datoteka XML.</value>
   </data>
 </root>

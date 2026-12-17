@@ -145,6 +145,12 @@
   <data name="PageOf" xml:space="preserve">
     <value>Pagina {0} di {1}</value>
   </data>
+  <data name="GoToPage" xml:space="preserve">
+    <value>Vai alla pagina</value>
+  </data>
+  <data name="Go" xml:space="preserve">
+    <value>Vai</value>
+  </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Seleziona tutto</value>
   </data>
@@ -739,9 +745,6 @@
   <data name="DangerZoneInfo" xml:space="preserve">
     <value>Le seguenti azioni sono irreversibili ed elimineranno definitivamente i dati.</value>
   </data>
-  <data name="DeleteAccountAllEmailsButton" xml:space="preserve">
-    <value>Elimina account e tutte le email ({0})</value>
-  </data>
   <data name="DeleteAccountWithEmailsConfirm" xml:space="preserve">
     <value>Sei sicuro di voler eliminare questo account e TUTTE le {0} email archiviate? Questa azione non può essere annullata!</value>
   </data>
@@ -1239,9 +1242,6 @@
   </data>
   <data name="ChangePassword" xml:space="preserve">
     <value>Cambia password</value>
-  </data>
-  <data name="Sign Out" xml:space="preserve">
-    <value>Disconnetti</value>
   </data>
   <data name="PasswordHint" xml:space="preserve">
     <value>La password deve essere di almeno 6 caratteri.</value>
@@ -2065,6 +2065,9 @@
   <data name="MaxSelectionsReached" xml:space="preserve">
     <value>Massimo selezioni raggiunto ({0})</value>
   </data>
+  <data name="SelectAllMatching" xml:space="preserve">
+    <value>Seleziona tutti i {0} risultati</value>
+  </data>
   <data name="SelectAllOnPage" xml:space="preserve">
     <value>Seleziona tutto nella pagina</value>
   </data>
@@ -2365,6 +2368,12 @@
   <data name="OidcClaimLengthExceeded" xml:space="preserve">
     <value>I valori della richiesta superano la lunghezza massima consentita</value>
   </data>
+  <data name="OidcMissingClaim" xml:space="preserve">
+    <value>Il tuo provider di identità non ha restituito un'attestazione obbligatoria ({0}). Contatta il tuo amministratore.</value>
+  </data>
+  <data name="OidcLoginFailed" xml:space="preserve">
+    <value>Accesso tramite single sign-on non riuscito. Riprova o contatta il tuo amministratore.</value>
+  </data>
   <data name="OidcInvalidEmailFormat" xml:space="preserve">
     <value>Formato email non valido ricevuto dal provider di identità</value>
   </data>
@@ -2652,6 +2661,15 @@
   </data>
   <data name="GotIt" xml:space="preserve">
     <value>Capito!</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Aggiornamento disponibile</value>
+  </data>
+  <data name="UpdateAvailableBody" xml:space="preserve">
+    <value>La versione {0} è disponibile su GitHub.</value>
+  </data>
+  <data name="ViewRelease" xml:space="preserve">
+    <value>Vedi versione</value>
   </data>
 
   <!-- MSA (personal Microsoft account) OAuth2 device code flow -->
@@ -3538,5 +3556,341 @@
   </data>
   <data name="CurrentPeriod" xml:space="preserve">
     <value>Adesso</value>
+  </data>
+  <data name="MailcowInstances" xml:space="preserve"><value>Istanze Mailcow</value></data>
+  <data name="MailcowIntroduction" xml:space="preserve"><value>Archivia le cassette Mailcow selezionate senza password personali.</value></data>
+  <data name="MailcowConnect" xml:space="preserve"><value>Connetti Mailcow</value></data>
+  <data name="MailcowManage" xml:space="preserve"><value>Gestisci cassette</value></data>
+  <data name="MailcowConnectHelp" xml:space="preserve"><value>Usa una chiave API con autorizzazione a elencare le cassette e gestire le password delle app. La crittografia delle credenziali deve essere abilitata. IMAP usa TLS verificato.</value></data>
+  <data name="MailcowUrl" xml:space="preserve"><value>URL Mailcow</value></data>
+  <data name="MailcowApiKey" xml:space="preserve"><value>Chiave API</value></data>
+  <data name="MailcowImapHost" xml:space="preserve"><value>Host IMAP</value></data>
+  <data name="MailcowImapPort" xml:space="preserve"><value>Porta TLS IMAP</value></data>
+  <data name="MailcowSelectionHelp" xml:space="preserve"><value>Seleziona le cassette per creare password delle app IMAP dedicate. Le cassette in sospeso possono essere ritentate. La revoca dell'accesso interrompe la sincronizzazione e conserva l'archivio.</value></data>
+  <data name="MailcowActivate" xml:space="preserve"><value>Archivia le cassette selezionate / riprova</value></data>
+  <data name="MailcowActive" xml:space="preserve"><value>Archiviazione abilitata</value></data>
+  <data name="MailcowRevoked" xml:space="preserve"><value>Accesso revocato</value></data>
+  <data name="MailcowPending" xml:space="preserve"><value>In sospeso — riprova o revoca</value></data>
+  <data name="MailcowDisabled" xml:space="preserve"><value>Disabilitata in Mailcow</value></data>
+  <data name="MailcowExisting" xml:space="preserve"><value>L'account di archivio esiste già</value></data>
+  <data name="MailcowAvailable" xml:space="preserve"><value>Disponibile</value></data>
+  <data name="MailcowRevoke" xml:space="preserve"><value>Revoca password dell'app</value></data>
+  <data name="MailcowRemainingAccess" xml:space="preserve"><value>Password delle app rimanenti</value></data>
+  <data name="MailcowImapHostInvalid" xml:space="preserve"><value>Inserisci un nome host IMAP senza schema o porta.</value></data>
+  <data name="MailcowInstanceAlreadyConnected" xml:space="preserve"><value>Questa istanza Mailcow è già connessa.</value></data>
+  <data name="MailcowInstanceSaveFailed" xml:space="preserve"><value>Non è stato possibile salvare l'istanza. Verifica se è già connessa.</value></data>
+  <data name="MailcowSelectMailboxCount" xml:space="preserve"><value>Seleziona da 1 a {0} cassette.</value></data>
+  <data name="MailcowConcurrentChange" xml:space="preserve"><value>Una modifica simultanea ha impedito il provisioning. Ricarica l'elenco delle cassette e riprova.</value></data>
+  <data name="MailcowImportResult" xml:space="preserve"><value>{0} cassetta/e pronta/e; {1} non è stato possibile attivarle. L'accesso in sospeso può essere ritentato o revocato.</value></data>
+  <data name="MailcowRevokedSuccess" xml:space="preserve"><value>Password dell'app revocata. L'archivio viene conservato e la sincronizzazione è disabilitata.</value></data>
+  <data name="MailcowEncryptionRequired" xml:space="preserve"><value>Abilita la crittografia delle credenziali con Security__CredentialEncryptionKey prima di connettere Mailcow.</value></data>
+  <data name="MailcowImapVerificationFailed" xml:space="preserve"><value>Non è stato possibile verificare la password dell'app tramite IMAP con TLS. Controlla host IMAP, certificato e stato della cassetta, quindi riprova.</value></data>
+  <data name="MailcowMailboxUnavailable" xml:space="preserve"><value>Questa cassetta non è disponibile o è disabilitata in Mailcow.</value></data>
+  <data name="MailcowRevokePreviousPassword" xml:space="preserve"><value>Revoca la password dell'app precedente prima di aggiungere di nuovo questo account di archivio eliminato.</value></data>
+  <data name="MailcowImapAccountExists" xml:space="preserve"><value>Esiste già un account di archivio IMAP per questa cassetta.</value></data>
+  <data name="MailcowPasswordUndecryptable" xml:space="preserve"><value>La password dell'app memorizzata non può essere decifrata. Ripristina la chiave di crittografia o revoca questo accesso.</value></data>
+  <data name="MailcowAppPasswordIdMissing" xml:space="preserve"><value>Mailcow non ha restituito un ID della password dell'app. Riprova per riconciliare questo accesso.</value></data>
+  <data name="MailcowHttpsOriginRequired" xml:space="preserve"><value>Usa l'origine HTTPS della tua istanza Mailcow, ad esempio https://mail.example.com.</value></data>
+  <data name="MailcowApiKeyUnavailable" xml:space="preserve"><value>La chiave API non è disponibile. Controlla la chiave di crittografia delle credenziali configurata.</value></data>
+  <data name="MailcowApiRequestFailed" xml:space="preserve"><value>Richiesta all'API Mailcow non riuscita (HTTP {0}). Controlla i permessi dell'API e gli IP di origine consentiti.</value></data>
+  <data name="MailcowApiRejected" xml:space="preserve"><value>Mailcow ha rifiutato la richiesta API. Controlla la configurazione dell'istanza e i permessi dell'API.</value></data>
+  <data name="MailcowApiNotConfirmed" xml:space="preserve"><value>Mailcow non ha confermato la modifica.</value></data>
+  <data name="MailcowApiUnreachable" xml:space="preserve"><value>Impossibile raggiungere Mailcow o risposta non valida. Riprova per riconciliare lo stato remoto.</value></data>
+  <data name="MailcowNoInstances" xml:space="preserve"><value>Nessuna istanza Mailcow è ancora connessa.</value></data>
+  <data name="MailcowEditInstance" xml:space="preserve"><value>Modifica istanza Mailcow</value></data>
+  <data name="MailcowEditHelp" xml:space="preserve"><value>La modifica dell'URL o della chiave API verifica la connessione a Mailcow prima del salvataggio.</value></data>
+  <data name="MailcowApiKeyUnchanged" xml:space="preserve"><value>Lasciare vuoto per mantenere la chiave attuale</value></data>
+  <data name="MailcowApiKeyKeepHelp" xml:space="preserve"><value>La chiave API memorizzata non viene mai mostrata. Inserire una nuova chiave solo per sostituirla.</value></data>
+  <data name="MailcowDeleteInstance" xml:space="preserve"><value>Elimina istanza Mailcow</value></data>
+  <data name="MailcowDeleteHelp" xml:space="preserve"><value>L'eliminazione dell'istanza rimuove la chiave API e le associazioni delle caselle. Gli account di archiviazione e la posta archiviata vengono conservati.</value></data>
+  <data name="MailcowDeleteConfirm" xml:space="preserve"><value>Elimina istanza</value></data>
+  <data name="MailcowDeleteBlockedHelp" xml:space="preserve"><value>In Mailcow esistono ancora password per applicazioni attive. Revocale prima nella pagina delle caselle: eliminando l'istanza si perderebbe la chiave API necessaria per revocarle.</value></data>
+  <data name="MailcowMailboxes" xml:space="preserve"><value>Caselle</value></data>
+  <data name="MailcowInstanceUpdated" xml:space="preserve"><value>Istanza Mailcow aggiornata.</value></data>
+  <data name="MailcowInstanceDeleted" xml:space="preserve"><value>Istanza Mailcow eliminata. Gli account di archiviazione sono stati conservati.</value></data>
+  <data name="MailcowInstanceNotFound" xml:space="preserve"><value>L'istanza Mailcow non esiste più.</value></data>
+  <data name="MailcowDeleteRequiresRevoke" xml:space="preserve"><value>Revoca tutte le password per applicazioni gestite prima di eliminare questa istanza.</value></data>
+  <data name="MailcowProviderLabel" xml:space="preserve"><value>Mailcow</value></data>
+  <data name="MailcowProviderHelp" xml:space="preserve"><value>Crea e gestisci account tramite un'istanza Mailcow connessa.</value></data>
+  <data name="MailcowSelectInstance" xml:space="preserve"><value>Istanza Mailcow</value></data>
+  <data name="MailcowManageInstances" xml:space="preserve"><value>Gestisci istanze Mailcow</value></data>
+  <data name="MailcowManageMailboxes" xml:space="preserve"><value>Gestisci cassette</value></data>
+  <data name="MailcowNoInstancesConnected" xml:space="preserve"><value>Nessuna istanza Mailcow è ancora connessa.</value></data>
+  <data name="MailcowLinkAccountHelp" xml:space="preserve"><value>Collega questo account IMAP a un'istanza Mailcow. Una password dell'app dedicata sostituirà la password corrente.</value></data>
+  <data name="MailcowLinkedToInstance" xml:space="preserve"><value>Gestito dall'istanza Mailcow {0}</value></data>
+  <data name="MailcowUnlinkHint" xml:space="preserve"><value>Seleziona un altro provider e salva per revocare la password dell'app Mailcow.</value></data>
+  <data name="MailcowAccountNotFound" xml:space="preserve"><value>L'account di archivio non è stato trovato.</value></data>
+  <data name="MailcowOnlyImapAccounts" xml:space="preserve"><value>Solo gli account IMAP possono essere collegati a Mailcow.</value></data>
+  <data name="MailcowMailboxAlreadyLinked" xml:space="preserve"><value>Questa cassetta è già collegata a un altro account di archivio.</value></data>
+  <data name="MailcowAccountAlreadyLinked" xml:space="preserve"><value>Questo account è già collegato a un'altra istanza Mailcow.</value></data>
+  <data name="MailcowNewImapPasswordRequired" xml:space="preserve"><value>Inserisci una nuova password IMAP dopo aver lasciato Mailcow.</value></data>
+  <data name="MailcowLinkSuccess" xml:space="preserve"><value>Account collegato all'istanza Mailcow {0}.</value></data>
+  <data name="MailcowDetachSuccess" xml:space="preserve"><value>Accesso a Mailcow revocato. Inserisci nuove credenziali per il provider selezionato.</value></data>
+  <data name="DeleteAllMatches" xml:space="preserve">
+    <value>Elimina tutte le corrispondenze</value>
+  </data>
+  <data name="DeleteAllMatchesTitle" xml:space="preserve">
+    <value>Elimina tutte le email corrispondenti</value>
+  </data>
+  <data name="DeleteAllMatchesWarning" xml:space="preserve">
+    <value>Questa operazione elimina definitivamente {0} email corrispondenti al filtro corrente. Non può essere annullata; ogni eliminazione viene registrata.</value>
+  </data>
+  <data name="DeleteAllMatchesLockedInfo" xml:space="preserve">
+    <value>{0} email corrispondenti sono bloccate dalla politica di conservazione e verranno mantenute.</value>
+  </data>
+  <data name="DeleteAllMatchesConfirmLabel" xml:space="preserve">
+    <value>Digitare il numero di email per confermare</value>
+  </data>
+  <data name="DeleteAllMatchesCountChanged" xml:space="preserve">
+    <value>L'insieme dei risultati è cambiato (confermato: {0}, attuale: {1}). Controllare il filtro e confermare di nuovo.</value>
+  </data>
+  <data name="DeleteAllMatchesNoMatches" xml:space="preserve">
+    <value>Nessuna email eliminabile corrisponde a questo filtro.</value>
+  </data>
+  <data name="DeleteAllMatchesNoMatchesLocked" xml:space="preserve">
+    <value>Nessuna email eliminabile corrisponde a questo filtro; {0} email corrispondenti sono bloccate dalla politica di conservazione.</value>
+  </data>
+  <data name="DeleteAllMatchesFilterRequired" xml:space="preserve">
+    <value>Restringere prima l'insieme dei risultati (termine di ricerca, data, cartella o account).</value>
+  </data>
+  <data name="DeleteAllMatchesCapExceeded" xml:space="preserve">
+    <value>{0} corrispondenze superano il massimo configurato di {1}. Restringere il filtro.</value>
+  </data>
+  <data name="DeleteAllMatchesQueued" xml:space="preserve">
+    <value>Processo di eliminazione avviato per {0} email. ID processo: {1}</value>
+  </data>
+  <data name="DeleteAllMatchesPreviewFailed" xml:space="preserve">
+    <value>Impossibile determinare il numero di email corrispondenti. Riprovare.</value>
+  </data>
+  <data name="SkippedLockedEmails" xml:space="preserve">
+    <value>Ignorate (bloccate)</value>
+  </data>
+  <data name="FilterJob" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="PasswordLoginDisabledError" xml:space="preserve">
+    <value>L'accesso con password è disabilitato. Accedi tramite il tuo provider di identità.</value>
+  </data>
+  <data name="ConfirmCancelDeletion" xml:space="preserve">
+    <value>Annullare l'eliminazione?</value>
+  </data>
+  <data name="DeleteItemUserConfig" xml:space="preserve">
+    <value>Configurazione e impostazioni utente</value>
+  </data>
+  <data name="ExportDownloadError" xml:space="preserve">
+    <value>Impossibile scaricare l'esportazione. Riprova.</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="ImportFromTenant" xml:space="preserve">
+    <value>Importa l'intero tenant</value>
+  </data>
+  <data name="Of" xml:space="preserve">
+    <value>di</value>
+  </data>
+  <data name="SelectAccountFirst" xml:space="preserve">
+    <value>Seleziona prima un account</value>
+  </data>
+  <data name="SelectFolder" xml:space="preserve">
+    <value>Seleziona cartella</value>
+  </data>
+  <data name="OriginalMissing" xml:space="preserve">
+    <value>Originale mancante</value>
+  </data>
+  <data name="OriginalMissingHint" xml:space="preserve">
+    <value>Il messaggio originale non è stato salvato per questa email. L'archivio può fornire solo una ricostruzione.</value>
+  </data>
+  <data name="InvoicePdf.Invoice" xml:space="preserve">
+    <value>Fattura</value>
+  </data>
+  <data name="InvoicePdf.CreditNote" xml:space="preserve">
+    <value>Nota di credito</value>
+  </data>
+  <data name="InvoicePdf.InvoiceNumber" xml:space="preserve">
+    <value>Numero fattura</value>
+  </data>
+  <data name="InvoicePdf.InvoiceDate" xml:space="preserve">
+    <value>Data fattura</value>
+  </data>
+  <data name="InvoicePdf.DueShort" xml:space="preserve">
+    <value>Scadenza</value>
+  </data>
+  <data name="InvoicePdf.Seller" xml:space="preserve">
+    <value>Cedente</value>
+  </data>
+  <data name="InvoicePdf.Buyer" xml:space="preserve">
+    <value>Cessionario</value>
+  </data>
+  <data name="InvoicePdf.PayeeDifferent" xml:space="preserve">
+    <value>Beneficiario (diverso)</value>
+  </data>
+  <data name="InvoicePdf.ShipTo" xml:space="preserve">
+    <value>Indirizzo di consegna</value>
+  </data>
+  <data name="InvoicePdf.TaxRepresentative" xml:space="preserve">
+    <value>Rappresentante fiscale</value>
+  </data>
+  <data name="InvoicePdf.Contact" xml:space="preserve">
+    <value>Contatto</value>
+  </data>
+  <data name="InvoicePdf.VatId" xml:space="preserve">
+    <value>Partita IVA</value>
+  </data>
+  <data name="InvoicePdf.TaxNumber" xml:space="preserve">
+    <value>Codice fiscale</value>
+  </data>
+  <data name="InvoicePdf.Register" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="InvoicePdf.Details" xml:space="preserve">
+    <value>Dati fattura</value>
+  </data>
+  <data name="InvoicePdf.BuyerReference" xml:space="preserve">
+    <value>Riferimento acquirente</value>
+  </data>
+  <data name="InvoicePdf.Currency" xml:space="preserve">
+    <value>Valuta</value>
+  </data>
+  <data name="InvoicePdf.DueDate" xml:space="preserve">
+    <value>Data di scadenza</value>
+  </data>
+  <data name="InvoicePdf.DeliveryDate" xml:space="preserve">
+    <value>Data di consegna</value>
+  </data>
+  <data name="InvoicePdf.BillingPeriod" xml:space="preserve">
+    <value>Periodo di fatturazione</value>
+  </data>
+  <data name="InvoicePdf.BuyerOrder" xml:space="preserve">
+    <value>Riferimento ordine acquirente</value>
+  </data>
+  <data name="InvoicePdf.SalesOrder" xml:space="preserve">
+    <value>Riferimento ordine venditore</value>
+  </data>
+  <data name="InvoicePdf.Contract" xml:space="preserve">
+    <value>Riferimento contratto</value>
+  </data>
+  <data name="InvoicePdf.Project" xml:space="preserve">
+    <value>Riferimento progetto</value>
+  </data>
+  <data name="InvoicePdf.DespatchAdvice" xml:space="preserve">
+    <value>Documento di trasporto</value>
+  </data>
+  <data name="InvoicePdf.BuyerAccount" xml:space="preserve">
+    <value>Riferimento contabile acquirente</value>
+  </data>
+  <data name="InvoicePdf.SellerVatId" xml:space="preserve">
+    <value>Partita IVA cedente</value>
+  </data>
+  <data name="InvoicePdf.BuyerVatId" xml:space="preserve">
+    <value>Partita IVA cessionario</value>
+  </data>
+  <data name="InvoicePdf.Lines" xml:space="preserve">
+    <value>Righe fattura</value>
+  </data>
+  <data name="InvoicePdf.Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="InvoicePdf.Quantity" xml:space="preserve">
+    <value>Quantità</value>
+  </data>
+  <data name="InvoicePdf.Unit" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="InvoicePdf.UnitPrice" xml:space="preserve">
+    <value>Prezzo unitario</value>
+  </data>
+  <data name="InvoicePdf.TaxRate" xml:space="preserve">
+    <value>IVA</value>
+  </data>
+  <data name="InvoicePdf.Amount" xml:space="preserve">
+    <value>Importo</value>
+  </data>
+  <data name="InvoicePdf.NoLines" xml:space="preserve">
+    <value>Nessuna riga di fattura trasmessa.</value>
+  </data>
+  <data name="InvoicePdf.AllowancesCharges" xml:space="preserve">
+    <value>Sconti e maggiorazioni</value>
+  </data>
+  <data name="InvoicePdf.Allowance" xml:space="preserve">
+    <value>Sconto</value>
+  </data>
+  <data name="InvoicePdf.Charge" xml:space="preserve">
+    <value>Maggiorazione</value>
+  </data>
+  <data name="InvoicePdf.SumLines" xml:space="preserve">
+    <value>Somma righe (netto)</value>
+  </data>
+  <data name="InvoicePdf.Charges" xml:space="preserve">
+    <value>Maggiorazioni</value>
+  </data>
+  <data name="InvoicePdf.Allowances" xml:space="preserve">
+    <value>Sconti</value>
+  </data>
+  <data name="InvoicePdf.TaxBasis" xml:space="preserve">
+    <value>Base imponibile</value>
+  </data>
+  <data name="InvoicePdf.GrandTotal" xml:space="preserve">
+    <value>Totale fattura (lordo)</value>
+  </data>
+  <data name="InvoicePdf.Prepaid" xml:space="preserve">
+    <value>Già pagato</value>
+  </data>
+  <data name="InvoicePdf.Rounding" xml:space="preserve">
+    <value>Arrotondamento</value>
+  </data>
+  <data name="InvoicePdf.Payable" xml:space="preserve">
+    <value>Importo dovuto</value>
+  </data>
+  <data name="InvoicePdf.PaymentMeans" xml:space="preserve">
+    <value>Modalità di pagamento</value>
+  </data>
+  <data name="InvoicePdf.Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="InvoicePdf.Bic" xml:space="preserve">
+    <value>BIC</value>
+  </data>
+  <data name="InvoicePdf.AccountHolder" xml:space="preserve">
+    <value>Intestatario del conto</value>
+  </data>
+  <data name="InvoicePdf.PaymentReference" xml:space="preserve">
+    <value>Riferimento pagamento</value>
+  </data>
+  <data name="InvoicePdf.MandateReference" xml:space="preserve">
+    <value>Riferimento mandato</value>
+  </data>
+  <data name="InvoicePdf.PaymentTerms" xml:space="preserve">
+    <value>Condizioni di pagamento</value>
+  </data>
+  <data name="InvoicePdf.PaymentInfo" xml:space="preserve">
+    <value>Informazioni di pagamento</value>
+  </data>
+  <data name="InvoicePdf.Notes" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="InvoicePdf.PageOf" xml:space="preserve">
+    <value>Pagina {0} di {1}</value>
+  </data>
+  <data name="InvoicePdf.MoreLines" xml:space="preserve">
+    <value>Altre {0} righe sono solo nel XML.</value>
+  </data>
+  <data name="InvoicePdf.Disclaimer" xml:space="preserve">
+    <value>Vista interna, non è l'originale giuridicamente vincolante. Fa fede esclusivamente il file XML trasmesso.</value>
+  </data>
+  <data name="InvoicePdf.NotStated" xml:space="preserve">
+    <value>non indicato</value>
+  </data>
+  <data name="XRechnung" xml:space="preserve">
+    <value>XRechnung</value>
+  </data>
+  <data name="DownloadPdf" xml:space="preserve">
+    <value>Scarica PDF</value>
+  </data>
+  <data name="DownloadOriginalXml" xml:space="preserve">
+    <value>Scarica XML originale</value>
+  </data>
+  <data name="InvoicePreviewNotice" xml:space="preserve">
+    <value>Vista PDF interna, non è l'originale giuridicamente vincolante. Fa fede esclusivamente il file XML trasmesso.</value>
   </data>
 </root>

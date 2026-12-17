@@ -121,9 +121,23 @@ builder.Services.Configure<OffloadOptions>(
 builder.Services.Configure<TenantManagementOptions>(
     builder.Configuration.GetSection(TenantManagementOptions.TenantManagement));
 
+// Add Mailcow Options
+builder.Services.Configure<MailcowOptions>(
+    builder.Configuration.GetSection(MailcowOptions.Mailcow));
+
 // Add Mail Sync Options
 builder.Services.Configure<MailSyncOptions>(
     builder.Configuration.GetSection(MailSyncOptions.MailSync));
+
+// Add Raw Message Options (storage of the original message, opt-in)
+builder.Services.Configure<RawMessageOptions>(
+    builder.Configuration.GetSection(RawMessageOptions.RawMessages));
+
+// Add Monitoring Options (health endpoints and Prometheus metrics, opt-in)
+builder.Services.Configure<HealthOptions>(
+    builder.Configuration.GetSection(HealthOptions.Health));
+builder.Services.Configure<MetricsOptions>(
+    builder.Configuration.GetSection(MetricsOptions.Metrics));
 
 // Add Upload Options
 builder.Services.Configure<UploadOptions>(
@@ -198,10 +212,17 @@ if (mcpEnabled)
 
 // Add DateTimeHelper
 builder.Services.AddScoped<MailArchiver.Utilities.DateTimeHelper>();
+builder.Services.AddSingleton<MailArchiver.Services.EInvoicing.InvoicePdfLabelProvider>();
+builder.Services.AddScoped<MailArchiver.Services.EInvoicing.InvoicePdfService>();
 
 // Add HTTP Client factory (used by VersionUpdateService for GitHub API calls)
 builder.Services.AddHttpClient("GitHubReleases");
 builder.Services.AddHttpClient("MsaOAuth");
+builder.Services.AddHttpClient<MailArchiver.Services.Mailcow.MailcowApiClient>(client =>
+    client.Timeout = TimeSpan.FromSeconds(30))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
+    .RedactLoggedHeaders(new[] { "X-API-Key" });
+builder.Services.AddScoped<MailArchiver.Services.Mailcow.MailcowProvisioningService>();
 
 // Register CSV import options for bulk IMAP account import
 builder.Services.Configure<CsvImportOptions>(builder.Configuration.GetSection(CsvImportOptions.CsvImport));
@@ -439,6 +460,22 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAccountAccessResolver, AccountAccessResolver>();
 builder.Services.AddSingleton<ISyncJobService, SyncJobService>(); // NEUE SERVICE
 
+// Monitoring: process-local counters, the last metrics snapshot, and the refresh loop.
+// The endpoint only reads the snapshot, so a scrape never scans the archive.
+builder.Services.AddSingleton<MailArchiver.Services.Monitoring.MetricsRecorder>();
+builder.Services.AddSingleton<MailArchiver.Services.Monitoring.IMetricsRecorder>(
+    provider => provider.GetRequiredService<MailArchiver.Services.Monitoring.MetricsRecorder>());
+builder.Services.AddSingleton<MailArchiver.Services.Monitoring.MetricsStore>();
+builder.Services.AddHostedService<MailArchiver.Services.Monitoring.MetricsRefreshService>();
+
+// Health checks are executed by MonitoringApiController, not mapped as public endpoints:
+// every /api/v1/health path goes through the existing API key authentication and AdminOnly.
+builder.Services.AddHealthChecks()
+    .AddCheck<MailArchiver.Services.Monitoring.DatabaseHealthCheck>(
+        "database", tags: new[] { "ready" })
+    .AddCheck<MailArchiver.Services.Monitoring.SyncFreshnessHealthCheck>(
+        "sync", tags: new[] { "sync" });
+
 // Register BatchRestoreService as singleton and hosted service - MUST be the same instance
 builder.Services.AddSingleton<BatchRestoreService>();
 builder.Services.AddSingleton<IBatchRestoreService>(provider => provider.GetRequiredService<BatchRestoreService>());
@@ -451,6 +488,18 @@ builder.Services.AddScoped<MailArchiver.Services.Providers.MBox.MBoxStreamProces
 builder.Services.AddSingleton<MBoxImportService>();
 builder.Services.AddSingleton<IMBoxImportService>(provider => provider.GetRequiredService<MBoxImportService>());
 builder.Services.AddHostedService<MBoxImportService>(provider => provider.GetRequiredService<MBoxImportService>());
+
+// Original message storage: one backend writes, reads follow the row's storage type.
+builder.Services.AddSingleton(provider => new MailArchiver.Services.Shared.RawMessagePathResolver(
+    provider.GetRequiredService<IOptions<RawMessageOptions>>().Value.FileSystem,
+    provider.GetRequiredService<IWebHostEnvironment>().ContentRootPath));
+builder.Services.AddScoped<MailArchiver.Services.Shared.PostgresRawMessageStore>();
+builder.Services.AddScoped<MailArchiver.Services.Shared.FileSystemRawMessageStore>();
+builder.Services.AddScoped<MailArchiver.Services.Shared.IRawMessageStore,
+    MailArchiver.Services.Shared.RawMessageStoreRouter>();
+builder.Services.AddScoped<MailArchiver.Services.Shared.RawMessageStorageMigrator>();
+builder.Services.AddScoped<MailArchiver.Services.Shared.RawMessageOrphanCollector>();
+builder.Services.AddHostedService<MailArchiver.Services.RawMessageOrphanCleanupService>();
 
 // EML import services (refactored from monolithic EmlImportService)
 builder.Services.AddScoped<MailArchiver.Services.Providers.Eml.EmlMailCleaner>();
@@ -601,6 +650,77 @@ _ = app.Services.GetRequiredService<ICredentialProtector>();
 
 // Handle CLI commands: S3 disaster recovery and local import
 var cliArgs = Environment.GetCommandLineArgs();
+
+// Move stored original messages between the Postgres and filesystem backends, then exit.
+// Usage: --migrate-raw-storage [--from postgres|filesystem] [--to postgres|filesystem] [--batch 200]
+if (cliArgs.Contains("--migrate-raw-storage"))
+{
+    using var migrateScope = app.Services.CreateScope();
+    var migrateLogger = migrateScope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+
+    string? OptionValue(string name)
+    {
+        var index = Array.IndexOf(cliArgs, name);
+        return index >= 0 && index + 1 < cliArgs.Length ? cliArgs[index + 1] : null;
+    }
+
+    var fromStorage = OptionValue("--from");
+    var toStorage = OptionValue("--to");
+    var batchOption = OptionValue("--batch");
+    var batchSize = int.TryParse(batchOption, out var parsedBatch) && parsedBatch > 0 ? parsedBatch : 200;
+
+    try
+    {
+        var migrator = migrateScope.ServiceProvider.GetRequiredService<MailArchiver.Services.Shared.RawMessageStorageMigrator>();
+
+        var moved = 0;
+        var failedIds = new HashSet<int>();
+        var errors = new List<string>();
+
+        // Loop until the source backend has no rows left, so one invocation drains the archive.
+        // Rows that failed stay on the source; they are passed back as an exclusion list so a
+        // corrupt message is reported once instead of once per remaining batch.
+        while (true)
+        {
+            var result = await migrator.MigrateAsync(
+                fromStorage, toStorage, batchSize, excludeEmailIds: failedIds);
+            moved += result.Moved;
+            errors.AddRange(result.Errors);
+            foreach (var emailId in result.FailedEmailIds)
+            {
+                failedIds.Add(emailId);
+            }
+
+            Console.WriteLine($"Batch: {result.Moved} moved, {result.Skipped} skipped, {result.Failed} failed");
+
+            if (result.Moved == 0 && result.Failed == 0)
+            {
+                break;
+            }
+
+            // A batch that only produced failures would otherwise loop forever on the same rows.
+            if (result.Moved == 0 && result.Failed > 0)
+            {
+                break;
+            }
+        }
+
+        Console.WriteLine($"Done: {moved} moved, {failedIds.Count} failed.");
+        foreach (var error in errors)
+        {
+            Console.WriteLine($"  {error}");
+        }
+
+        Environment.Exit(failedIds.Count > 0 ? 1 : 0);
+    }
+    catch (Exception ex)
+    {
+        migrateLogger.LogError(ex, "Raw message storage migration failed");
+        Console.WriteLine($"ERROR: {ex.Message}");
+        Environment.Exit(1);
+    }
+}
+
 if (cliArgs.Any(a => a == "--import-mbox" || a == "--import-eml"))
 {
     using var cliScope = app.Services.CreateScope();
@@ -1126,10 +1246,22 @@ app.UseForwardedHeaders();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-app.UseRequestLocalization(new RequestLocalizationOptions()
+var supportedCultures = new[] { "en", "en-GB", "de", "es", "fr", "it", "sl", "nl", "ru", "hu", "pl", "zh", "zh-Hans", "zh-CN", "pt-BR", "ja" };
+var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture("en")
-    .AddSupportedCultures("en", "en-GB", "de", "es", "fr", "it", "sl", "nl", "ru", "hu", "pl")
-    .AddSupportedUICultures("en", "en-GB", "de", "es", "fr", "it", "sl", "nl", "ru", "hu", "pl"));
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures);
+
+app.UseRequestLocalization(localizationOptions);
+
+// Authentication is registered explicitly so it sits after UseStaticFiles: the cookie
+// handler validates the security stamp against the database on every request, and static
+// assets (CSS, JS, icons) need no identity. Without this call WebApplication inserts the
+// middleware at the very start of the pipeline, which costs one Users query per asset.
+// It also runs after UseForwardedHeaders now, so the OIDC callback sees the real scheme
+// and client IP, and after the localization middleware, so a rejected login is localized.
+app.UseAuthentication();
+
 app.UseRouting();
 app.UseSession();
 
