@@ -11,6 +11,8 @@ services:
       - "5000:5000"
     networks:
       - postgres
+    # The image ships an unauthenticated liveness health check, so no healthcheck block is
+    # needed here. Override or disable it here if your setup needs a different check.
     volumes:
       # Uncomment the following line to mount a directory for local file imports
       # (also add the path to appsettings.json: LocalImport.AllowedPaths)
@@ -18,6 +20,9 @@ services:
       - ./appsettings.json:/app/appsettings.json
       - ./logs:/app/logs
       - ./data-protection-keys:/app/DataProtection-Keys
+      # Uncomment when RawMessages.Storage=filesystem: the stored original messages live
+      # here, and without this mount they are lost when the container is recreated.
+      # - ./raw-messages:/app/RawMessages
     depends_on:
       - postgres
 
